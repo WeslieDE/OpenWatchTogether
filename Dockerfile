@@ -17,7 +17,7 @@ RUN go mod download
 COPY HLSStream/ ./
 RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -o /hlsstream ./cmd/hlsstream
 
-FROM php:8.5.12-apache
+FROM php:8.5.13-apache
 
 # ffmpeg fuer Laufzeit und Vorschaubild (auch fuer HLSStream), supervisor
 # haelt alle vier Prozesse am Leben. In der Entwicklung unter Windows liegt
@@ -35,7 +35,7 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends ffmpeg supervisor unzip ca-certificates curl gnupg; \
     mkdir -p /etc/apt/keyrings; \
     curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg; \
-    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_20.x nodistro main" > /etc/apt/sources.list.d/nodesource.list; \
+    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_22.x nodistro main" > /etc/apt/sources.list.d/nodesource.list; \
     apt-get update; \
     apt-get install -y --no-install-recommends nodejs; \
     rm -rf /var/lib/apt/lists/*; \
